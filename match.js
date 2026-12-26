@@ -48,4 +48,5 @@ async function comment(b){
   await q('UPDATE balls SET commentary=$1 WHERE match_id=$2 AND seq=$3',[text,ID,b.seq]).then(()=>broadcast(ID,{type:'commentary',seq:b.seq,text})).catch(console.error);
 }
 let chain=Promise.resolve();
-export const nextBall=()=>(chain=chain.catch(()=>{}).then(bowl));
+
+export const nextBall=()=>(chain=chain.catch(()=>{}).then(bowl).catch(e=>{if(e.code!=='23505')throw e;return load();}));
